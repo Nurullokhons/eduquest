@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -46,7 +47,6 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun EduQuestApp() {
     val context = LocalContext.current
-    var selectedObject by remember { mutableStateOf("Синфхона") }
     var message by remember { mutableStateOf("Салом! Хуш омадӣ! Биё, синфхонаро якҷоя меомӯзем.") }
     var showTask by remember { mutableStateOf(false) }
     val tts = remember {
@@ -58,7 +58,6 @@ private fun EduQuestApp() {
     }
     DisposableEffect(Unit) { onDispose { tts.shutdown() } }
 
-    val isWide = LocalConfiguration.current.screenWidthDp > LocalConfiguration.current.screenHeightDp
     MaterialTheme(colorScheme = lightColorScheme(primary = Navy, secondary = Sky)) {
         BoxWithConstraints(
             modifier = Modifier.fillMaxSize().background(Color(0xFFFFF4E8))
@@ -104,9 +103,9 @@ private fun EduQuestApp() {
                         }
                         Spacer(Modifier.width(10.dp))
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            HotspotButton("Тахта", "Ин тахтаи синф аст.", wide) { selectedObject = "Тахта"; message = "Ин тахтаи синф аст." }
-                            HotspotButton("Расми меваҳо", "Дар расм ангур, себ ва афлесун ҳастанд.", wide) { selectedObject = "Расми меваҳо"; message = "Дар расм ангур, себ ва афлесун ҳастанд." }
-                            HotspotButton("Тиреза", "Аз тиреза манзараи берунро мебинем.", wide) { selectedObject = "Тиреза"; message = "Аз тиреза манзараи берунро мебинем." }
+                            HotspotButton("Тахта", "Ин тахтаи синф аст.", wide) { message = "Ин тахтаи синф аст." }
+                            HotspotButton("Расми меваҳо", "Дар расм ангур, себ ва афлесун ҳастанд.", wide) { message = "Дар расм ангур, себ ва афлесун ҳастанд." }
+                            HotspotButton("Тиреза", "Аз тиреза манзараи берунро мебинем.", wide) { message = "Аз тиреза манзараи берунро мебинем." }
                         }
                     }
                 }
@@ -147,6 +146,7 @@ private fun HotspotButton(label: String, description: String, wide: Boolean, onC
     Button(
         onClick = onClick,
         modifier = Modifier.widthIn(min = if (wide) 150.dp else 112.dp)
+            .onFocusChanged { focused = it.isFocused }
             .onKeyEvent { event ->
                 if (event.key == Key.Enter || event.key == Key.DirectionCenter) { onClick(); true } else false
             }
