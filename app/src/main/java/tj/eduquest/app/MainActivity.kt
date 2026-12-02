@@ -241,7 +241,6 @@ private fun BottomActivityPanel(
     ) {
         Text("🐻", fontSize = 42.sp)
         Column(Modifier.weight(1f)) {
-            Text("Нури", color = Sky, fontSize = 12.sp)
             Text(
                 when (selected) {
                     ClassroomObject.WINDOW -> "👀"
