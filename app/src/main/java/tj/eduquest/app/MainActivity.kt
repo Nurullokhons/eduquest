@@ -62,7 +62,7 @@ private class VoicePlayer {
     }
 
     fun stop() {
-        player?.runCatching { if (isPlaying) stop(); release() }
+        player?.let { media -> runCatching { if (media.isPlaying) media.stop(); media.release() } }
         player = null
     }
 }
