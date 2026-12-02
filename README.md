@@ -1,15 +1,13 @@
 # EduQuest
 
-Interactive Android learning platform. First prototype: **Alifbo / Makтаби ман** (page 14).
+Интерактивная обучающая платформа для Android-смартфонов и планшетов.
 
-## Current milestone
-- Native Android app using Kotlin and Jetpack Compose.
-- Responsive UI for phones, tablets and Android TV.
-- First interactive classroom scene with tappable hotspots.
-- Offline-first starter; lesson content and assets are local.
+## Первый прототип
+- Алифбо, страница 14: Мактаби ман.
+- Сцена класса с большими невидимыми сенсорными зонами.
+- Интерфейс без обязательного чтения: ребёнок нажимает на предметы, а не ищет текстовые кнопки.
+- Голосовые реплики должны быть заранее записаны живым диктором на таджикском языке. Системный Android TTS не используется.
+- Android TV сейчас не является целевой платформой.
 
-## Build
-Open this repository in Android Studio and run the `app` configuration. Android SDK 35 and JDK 17 are required.
-
-## Project status
-This is the first runnable scaffold. The current classroom background is a concept asset; separate character and prop sprites will be added as individual transparent PNG files in later commits.
+## Сборка
+Открой проект в Android Studio. Нужны Android SDK 35, JDK 17 и Gradle 8.9.
