@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.*
@@ -268,7 +269,7 @@ private fun BottomActivityPanel(
             contentPadding = PaddingValues(0.dp),
             modifier = Modifier.size(54.dp)
         ) {
-            Icon(Icons.Default.VolumeUp, contentDescription = "Офарин ва идома")
+            Icon(Icons.Default.ArrowForward, contentDescription = "Идома")
         }
     }
 }
